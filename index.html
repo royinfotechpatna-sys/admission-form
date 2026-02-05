@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roy Infotech Admission</title>
+
+
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(120deg,#e3f2fd,#f6f9ff);
+}
+
+/* MAIN FORM CARD (screen full nahi hoga) */
+.box{
+  max-width:950px;
+  margin:25px auto;
+  background:#fff;
+  padding:22px 26px;
+  border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:14px 18px;
+  background:linear-gradient(135deg,#1976d2,#0d47a1);
+  color:#fff;
+  border-radius:8px;
+}
+
+.logo{
+  width:90px;
+  height:90px;
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.header h2{
+  margin:0;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.header p{
+  margin:3px 0;
+  font-size:13.5px;
+  opacity:.95;
+}
+
+/* FORM LAYOUT */
+.row{
+  display:flex;
+  gap:14px;
+  margin-top:12px;
+}
+
+.col{
+  flex:1;
+}
+
+/* INPUTS */
+input,select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #cfd8dc;
+  border-radius:6px;
+  font-size:14px;
+}
+
+input:focus,select:focus{
+  border-color:#1976d2;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(25,118,210,.15);
+}
+
+/* PAY QR BOX */
+.paybox{
+  margin:18px 0;
+  padding:14px;
+  text-align:center;
+  background:#f5f9ff;
+  border:1.8px dashed #1976d2;
+  border-radius:10px;
+}
+
+.paybox h3{
+  margin:6px 0;
+  color:#0d47a1;
+  font-weight:600;
+}
+
+.paybox img{
+  width:160px;
+  margin-top:8px;
+}
+
+/* BUTTON CENTER (classic software style) */
+.btn-center{
+  text-align:center;
+  margin-top:20px;
+}
+
+button{
+  background:linear-gradient(135deg,#1976d2,#0d47a1);
+  color:#fff;
+  padding:11px 40px;
+  font-size:15px;
+  font-weight:600;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:linear-gradient(135deg,#1565c0,#0b3c91);
+}
+
+/* RECEIPT PRINT */
+.receipt{
+  display:none;
+}
+
+@media print{
+  body *{
+    visibility:hidden;
+  }
+  .receipt,.receipt *{
+    visibility:visible;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="header">
+  <div class="logo"><img src="ROY LOGO.png"></div>
+  <div>
+    <h2>ROY INFOTECH COMPUTER EDUCATION</h2>
+    <p>Kachchi Dargah, Bankaghat, Patna</p>
+    <p>📞 9060180354 | ✉ royinfotech.patna@gmail.com</p>
+  </div>
+</div>
+
+<h3>Admission Form</h3>
+
+<form id="form">
+
+<div class="row">
+<input name="name" placeholder="Student Name" required>
+<input name="father" placeholder="Father Name" required>
+</div>
+
+<div class="row">
+<input name="mother" placeholder="Mother Name" required>
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div class="row">
+<input type="date" name="dob" required>
+<input name="mobile" placeholder="Mobile No" required>
+</div>
+
+<input name="address" placeholder="Address" required>
+
+<select name="course">
+<option>ADCA</option><option>DCA</option><option>DTP</option>
+<option>HTML</option><option>CSS</option>
+<option>TALLY</option><option>TYPING</option>
+<option>OTHER</option>
+</select>
+
+<p>Upload Student Photo</p>
+<input type="file" name="photo" required>
+
+    <div class="paybox">
+  <h3>Pay Admission Fee</h3>
+  <p>Scan QR using PhonePe / GPay / Paytm</p>
+  <img src="qr.jpeg" alt="PhonePe QR">
+  <p style="font-size:13px;color:#555">
+    Payment ke baad <b>payment slip upload karna zaroori hai</b>
+  </p>
+</div>
+
+
+<p>Upload Payment Slip</p>
+<input type="file" name="payment" required>
+
+<div class="btn-center">
+  <button type="submit">Submit Admission</button>
+</div>
+<p id="msg" style="text-align:center;color:#1976d2;font-weight:600;"></p>
+
+</form>
+
+<!-- RECEIPT -->
+<div id="receipt" class="receipt">
+
+  <h2 style="text-align:center;color:#0b5c4d;margin-bottom:5px;">
+    ROY INFOTECH COMPUTER EDUCATION
+  </h2>
+
+  <p style="text-align:center;font-size:14px;margin:2px 0;">
+    Professional Computer Training Institute
+  </p>
+
+  <p style="text-align:center;font-size:14px;margin:2px 0;">
+    Kachchi Dargah, Bankaghat, Patna | ☎ 9060180354
+  </p>
+
+  <hr style="border:1px solid #555;margin:10px 0;">
+
+  <h3 style="text-align:center;text-decoration:underline;">
+    ADMISSION RECEIPT
+  </h3>
+
+  <table border="1" cellspacing="0" cellpadding="8"
+    style="width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;">
+
+    <tr>
+      <th align="left">Admission No</th>
+      <td id="r_adm"></td>
+    </tr>
+    <tr>
+      <th align="left">Student Name</th>
+      <td id="r_name"></td>
+    </tr>
+    <tr>
+      <th align="left">Father Name</th>
+      <td id="r_father"></td>
+    </tr>
+    <tr>
+      <th align="left">Mother Name</th>
+      <td id="r_mother"></td>
+    </tr>
+    <tr>
+      <th align="left">Gender</th>
+      <td id="r_gender"></td>
+    </tr>
+    <tr>
+      <th align="left">Date of Birth</th>
+      <td id="r_dob"></td>
+    </tr>
+    <tr>
+      <th align="left">Mobile No</th>
+      <td id="r_mobile"></td>
+    </tr>
+    <tr>
+      <th align="left">Address</th>
+      <td id="r_address"></td>
+    </tr>
+    <tr>
+      <th align="left">Course</th>
+      <td id="r_course"></td>
+    </tr>
+    <tr>
+      <th align="left">Admission Date & Time</th>
+      <td id="r_datetime"></td>
+    </tr>
+  </table>
+
+  <br><br>
+
+  <div style="display:flex;justify-content:space-between;margin-top:40px;">
+    <div style="text-align:center;">
+      _______________________<br>
+      Student Signature
+    </div>
+
+    <div style="text-align:center;">
+      _______________________<br>
+      Authorized Sign
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+
+<script>
+const form = document.getElementById("form");
+
+form.onsubmit = async function(e){
+  e.preventDefault();
+
+  // 🔹 UI fast feel
+  const btn = form.querySelector("button");
+  btn.disabled = true;
+  btn.innerText = "Saving...";
+
+  // 🔹 convert file to base64
+  function toBase64(file){
+    return new Promise((resolve)=>{
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const fd = new FormData(form);
+
+  // 🔹 PHOTO
+  const photoFile = form.photo.files[0];
+  fd.append("photo", await toBase64(photoFile));
+  fd.append("photoName", photoFile.name);
+  fd.append("photoType", photoFile.type);
+
+  // 🔹 PAYMENT SLIP
+  const payFile = form.payment.files[0];
+  fd.append("payment", await toBase64(payFile));
+  fd.append("paymentName", payFile.name);
+  fd.append("paymentType", payFile.type);
+
+  // 🔹 API CALL
+  const res = await fetch(
+    "https://script.google.com/macros/s/AKfycbyeZu_jCsdHtXXoE7f3bakBmT8Wqkg17WaAVwnYVuFRVuPQsYQqRzb42TxGROLh-Nxw/exec",
+    {
+      method:"POST",
+      body:fd
+    }
+  );
+
+  const data = await res.json();
+
+  // 🔹 REAL TIME DATE & TIME
+  const now = new Date();
+  const dateTime =
+    now.toLocaleDateString("en-IN") + " " +
+    now.toLocaleTimeString("en-IN");
+
+  // 🔹 SHOW RECEIPT DATA
+  receipt.style.display = "block";
+
+  r_adm.innerText     = data.admissionNo;
+  r_name.innerText    = form.name.value;
+  r_father.innerText  = form.father.value;
+  r_mother.innerText  = form.mother.value;
+  r_course.innerText  = form.course.value;
+  r_dob.innerText     = form.dob.value;
+  r_gender.innerText  = form.gender.value;
+  r_mobile.innerText  = form.mobile.value;
+  r_address.innerText = form.address.value;
+  r_datetime.innerText = dateTime;
+
+  // 🔹 success message
+  alert("Admission Successful!\nAdmission No: " + data.admissionNo);
+
+  // 🔹 PRINT (delay = blank page fix)
+  setTimeout(()=>{
+    window.print();
+    btn.disabled = false;
+    btn.innerText = "Submit Admission";
+    form.reset();
+  }, 400);
+};
+</script>
+
+
+</body>
+</html>
